@@ -24,11 +24,17 @@ def create_draft_mail(access_token: str, subject: str, body: str, to_recipients:
     }
 
     # Format recipients
-    # recipients = [{"emailAddress": {"address": addr}} for addr in to_recipients]
-    recipients = []
+    recipients = [{"emailAddress": {"address": addr}} for addr in to_recipients]
+
+    FROM = 'rahul.excel2011@gmail.com'
 
     # Draft message payload
     message = {
+        "from": {
+            "emailAddress": {
+                "address": FROM
+            }
+        },
         "subject": subject,
         "body": {
             "contentType": "HTML",
@@ -51,7 +57,7 @@ token = ACCESS_TOKEN
 draft = create_draft_mail(
     access_token=token,
     subject="Draft: Meeting Reminder",
-    body="<p>Hello, this is a draft reminder.</p>",
+    body="<p>Today date is 28 August 2025.</p>",
     to_recipients=["test@example.com"]
 )
 
